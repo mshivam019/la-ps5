@@ -6,7 +6,44 @@ space at your chosen installation location. Keep your existing jailbreak/loader.
 
 ## Game files for PPSA99670
 
-Use the matching [Linux computer setup bundle](https://github.com/mshivam019/la-ps5/releases/tag/v0.1.0) with your own **Switch version 1.0.0 base-game NSP** and prod.keys. It prepares **extracted/** containing game.la, exefs/, romfs/ and romfs.bin. The current converter still requires Linux x86-64 (or WSL2), Python 3.11+, LLVM and about 35 GB free; this helper does not remove that requirement or compile the module. Updates and other game versions are unsupported. See [the converter instructions](ps5/README.md).
+The game needs a folder named `extracted/`, made from your own game on a computer.
+There are two separate downloads, and **the first one creates the files the second one asks for**:
+
+1. **Convert your game** with [Links-Awakening-PS5-v0.1.0-setup-linux.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.0/Links-Awakening-PS5-v0.1.0-setup-linux.zip).
+   This is the only thing that creates `game.la`. An NSP extractor alone is not enough.
+2. **Optional: PS5-Install-Helper** only checks and arranges the finished `extracted/`
+   folder. It cannot read an NSP. You can skip it and copy the folder yourself.
+
+### Step 1: convert your game
+
+You need:
+
+- your own **Switch version 1.0.0 base-game NSP** (not an update, not another version);
+- your own `prod.keys`;
+- about 35 GB of free space;
+- Linux x86-64. **On Windows 10/11, use WSL2 with Ubuntu** (run `wsl --install -d Ubuntu-24.04`
+  in PowerShell as administrator, restart, then open Ubuntu). **There is no macOS
+  converter**; on a Mac use an x86-64 Linux or Windows computer.
+
+In the Linux or Ubuntu terminal:
+
+```sh
+sudo apt update
+sudo apt install python3 python3-venv clang lld llvm unzip
+mkdir -p ~/la && cd ~/la
+unzip /path/to/Links-Awakening-PS5-v0.1.0-setup-linux.zip
+cd "$(dirname "$(find . -name setup.sh | head -n 1)")"
+sh setup.sh --nsp /path/to/base-game.nsp --keys /path/to/prod.keys --output ~/la/ready/PPSA99670
+```
+
+In WSL, your Windows `C:` drive is `/mnt/c`. A file in Downloads is, for example,
+`/mnt/c/Users/YourName/Downloads/base-game.nsp`. Put quotes around paths with spaces.
+
+When it finishes, `~/la/ready/PPSA99670/extracted/` contains `game.la`, `exefs/`,
+`romfs/` and `romfs.bin`. From WSL, run `cd ~/la/ready && explorer.exe .` to open it in Windows.
+More detail: [the converter instructions](ps5/README.md).
+
+### Step 2: copy it to the PS5
 
 Put them **inside the installed PPSA99670 folder**, at:
 
@@ -35,7 +72,7 @@ not every loader can run titles directly from every USB format or path.
 **Easier optional setup:** download [PS5-Install-Helper-v1.2.0.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.0/PS5-Install-Helper-v1.2.0.zip), then:
 
 1. Open **Store-Setup-Windows.cmd** on Windows, or run `sh store-setup.sh` on Linux/macOS.
-2. Choose the game file/prepared folder described above, then an output location on your computer or USB drive.
+2. Choose the `extracted/` folder **created in step 1** (not your NSP), then an output location on your computer or USB drive.
 3. Wait for **READY**. Copy the contents of the finished `PPSA99670` folder into your existing store-installed title folder, after saving and closing the game.
 
 This download already knows which game you selected. It asks for no title ID,
