@@ -21,7 +21,7 @@ sudo apt install python3 python3-venv clang lld llvm
 ## Install
 
 1. Download and install `PPSA99670.zip` with your native-title launcher or PS5 Upload.
-2. Extract the matching `Links-Awakening-PS5-v0.1.0-setup-linux.zip` on your computer.
+2. Extract the matching `Links-Awakening-PS5-v0.1.1-setup-linux.zip` on your computer.
 3. From the extracted folder, run:
 
 ```sh

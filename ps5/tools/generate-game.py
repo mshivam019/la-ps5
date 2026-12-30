@@ -45,7 +45,7 @@ def main():
     except ImportError as error:
         raise ValueError('The generator needs capstone, unicorn, and lz4 in its Python environment') from error
     for name, base in (('sdk', '0x7004000000'), ('main', '0x7000000000')):
-        cmd = [str(python), str(ROOT / 'tools/gen.py'), name, str((args.exefs / name).resolve()),
+        cmd = [str(python), str(ROOT / 'ps5/tools/run-generator.py'), name, str((args.exefs / name).resolve()),
                base, str((args.output / name).resolve()), '--simd', 'c']
         if name == 'sdk':
             cmd += ['--hle', str(ROOT / 'runtime/hle/hle_symbols.txt')]
