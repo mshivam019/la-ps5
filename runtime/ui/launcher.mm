@@ -89,7 +89,7 @@ static const uint8_t BUILD_ID[8] = {0xae, 0x16, 0xf7, 0x1e, 0x00, 0x2a, 0xf8, 0x
 // The release tag this build is (also names the release files; Makefile / tools/bundle_macos.sh / make_dmg.sh read
 // it): beta_<n> until 1.0, then v<major>.<minor>.<patch>.
 #ifdef __PROSPERO__
-#define LARECOMP_VERSION "v0.1.0"
+#define LARECOMP_VERSION "v0.1.2"
 #else
 #define LARECOMP_VERSION "beta_2"
 #endif

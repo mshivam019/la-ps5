@@ -57,12 +57,13 @@ bash ps5/tools/test-filesystem.sh
 bash ps5/tools/test-input.sh
 bash ps5/tools/test-ipa.sh
 bash ps5/tools/test-prewarm-cache.sh
+bash ps5/tools/test-language.sh
 python3 ps5/tools/test-cache-writer.py
 ```
 
 These checks cover memory mapping, save paths, controller mapping, shader
-translation and cache handling. Runtime integration uses retained ELF registries
-for HLE bindings, reset callbacks and IPC services.
+translation, cache handling and the game language setting. Runtime integration uses
+retained ELF registries for HLE bindings, reset callbacks and IPC services.
 
 ## Runtime paths
 

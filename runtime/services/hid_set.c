@@ -3,6 +3,7 @@
 
 #include "../hle.h"
 #include "../ipc.h"
+#include "../settings.h"
 
 static uint32_t new_event_handle(void) {
     uint32_t w, r;
@@ -65,7 +66,7 @@ static void language_list(IpcReq *req, IpcResp *resp, int max) {
 SERVICE("set", set) {
     (void)s;
     switch (req->cmd) {
-    case 0: OUT(uint64_t, 0) = lang_code("en-US"); resp_size(resp, 8); break;      // GetLanguageCode
+    case 0: OUT(uint64_t, 0) = lang_code(settings_language()->code); resp_size(resp, 8); break;  // GetLanguageCode
     case 1: language_list(req, resp, 15); break;                                   // GetAvailableLanguageCodes
     case 2: {                                                                      // MakeLanguageCode
         uint32_t i = IN(uint32_t, 0);
@@ -74,7 +75,7 @@ SERVICE("set", set) {
         break;
     }
     case 3: OUT(int32_t, 0) = 15; resp_size(resp, 4); break;
-    case 4: OUT(uint32_t, 0) = 1; resp_size(resp, 4); break;                       // GetRegionCode: USA
+    case 4: OUT(uint32_t, 0) = settings_language()->region; resp_size(resp, 4); break;  // GetRegionCode
     case 5: language_list(req, resp, NLANG); break;
     case 6: OUT(int32_t, 0) = NLANG; resp_size(resp, 4); break;
     case 8: OUT(uint8_t, 0) = 0; resp_size(resp, 1); break;                        // GetQuestFlag

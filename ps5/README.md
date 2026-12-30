@@ -21,7 +21,7 @@ sudo apt install python3 python3-venv clang lld llvm
 ## Install
 
 1. Download and install `PPSA99670.zip` with your native-title launcher or PS5 Upload.
-2. Extract the matching `Links-Awakening-PS5-v0.1.1-setup-linux.zip` on your computer.
+2. Extract the matching `Links-Awakening-PS5-v0.1.2-setup-linux.zip` on your computer.
 3. From the extracted folder, run:
 
 ```sh
@@ -69,6 +69,9 @@ and compiled objects are reused when their inputs match.
 | Options | Plus / game menu |
 | L3 + R3 | Minus |
 | Touchpad | Runtime settings menu |
+
+Change the game's text language under **Gameplay > Game language** in the settings
+menu; it applies the next time the game starts.
 
 PlayStation prompts are enabled by default. Settings, saves and shader caches
 are stored in `user/`. Preserve that folder when updating. Close the game before

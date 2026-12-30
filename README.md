@@ -10,7 +10,7 @@ Native PS5 port of the 2019 Switch version of **The Legend of Zelda: Link’s Aw
 
 The PS5 port uses Mihawk’s Vulkan foundation and the LAS Recomp NVN-to-Vulkan renderer. It runs recompiled game code with a native runtime. You must supply your own **Switch version 1.0.0** game dump and keys. Game files, keys, saves and generated game code are not distributed with this project. Update files are not supported by this build.
 
-[Download v0.1.0](https://github.com/mshivam019/la-ps5/releases/tag/v0.1.1) · [PS5 setup](ps5/README.md) · [Build from source](ps5/BUILD.md)
+[Download v0.1.2](https://github.com/mshivam019/la-ps5/releases/tag/v0.1.2) · [PS5 setup](ps5/README.md) · [Build from source](ps5/BUILD.md)
 
 ## Features
 
@@ -18,6 +18,7 @@ The PS5 port uses Mihawk’s Vulkan foundation and the LAS Recomp NVN-to-Vulkan 
 - 1920×1080 rendering with 3840×2160 FSR1-upscaled output.
 - DualSense input, PlayStation button textures, native audio and movie playback.
 - Controller-operated launcher and touchpad settings menu.
+- Game text in 11 languages: [change the language](INSTALL.md#change-the-game-language).
 - Background shader compilation with persistent caches.
 - Saves, settings and caches stored alongside the title.
 

@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #include "hle.h"
 #include "input_bind.h"
@@ -33,6 +34,30 @@ Settings g_settings = {
     .upscaler = UPSCALE_SHARP,  // (MetalFX on macOS, AMD FSR 1 on Windows)
 };
 
+// (Chinese: the game only recognizes zh-Hans / zh-Hant, and falls back to Japanese when told zh-CN / zh-TW)
+enum { REGION_JAPAN = 0, REGION_USA = 1, REGION_EUROPE = 2, REGION_HK_TW_KOREA = 4 };
+const GameLanguage g_languages[N_LANGUAGES] = {
+    {"en-US", "English", REGION_USA},
+    {"ja", "Japanese", REGION_JAPAN},
+    {"fr", "French", REGION_EUROPE},
+    {"de", "German", REGION_EUROPE},
+    {"it", "Italian", REGION_EUROPE},
+    {"es", "Spanish", REGION_EUROPE},
+    {"nl", "Dutch", REGION_EUROPE},
+    {"ru", "Russian", REGION_EUROPE},
+    {"ko", "Korean", REGION_HK_TW_KOREA},
+    {"zh-Hans", "Chinese (Simplified)", REGION_HK_TW_KOREA},
+    {"zh-Hant", "Chinese (Traditional)", REGION_HK_TW_KOREA},
+};
+
+const GameLanguage *settings_language(void) { return &g_languages[g_settings.language]; }
+
+static int language_index(const char *code) {
+    for (int i = 0; i < N_LANGUAGES; i++) if (!strcasecmp(code, g_languages[i].code)) return i;
+    LOG("[settings] unknown language \"%s\", using %s\n", code, g_languages[0].code);
+    return 0;
+}
+
 void settings_load(void) {
     static bool loaded;
     if (loaded) return;
@@ -42,15 +67,13 @@ void settings_load(void) {
     char line[256];
     bool tip_key = false, aspect_key = false;
     while (fgets(line, sizeof line, f)) {
+        line[strcspn(line, "\r\n")] = 0;  // (CRLF: a file edited on Windows)
         char key[64];
-        char val[128];
+        char val[128] = "";  // ("key =": empty)
         if (sscanf(line, " %63[^= ] = %127[^\n]", key, val) < 1) continue;
-        if (!strcmp(key, "rando_seed")) {
-            if (sscanf(line, " %63[^= ] = %127[^\n]", key, val) != 2) val[0] = 0;
-            strlcpy(g_settings.rando_seed, val, sizeof g_settings.rando_seed);
-            continue;
-        }
-        if (!strcmp(key, "aspect")) g_settings.aspect = !strcmp(val, "original") ? ASPECT_ORIGINAL : ASPECT_UNLOCKED;
+        if (!strcmp(key, "rando_seed")) strlcpy(g_settings.rando_seed, val, sizeof g_settings.rando_seed);
+        else if (!strcmp(key, "language")) g_settings.language = language_index(val);
+        else if (!strcmp(key, "aspect")) g_settings.aspect = !strcmp(val, "original") ? ASPECT_ORIGINAL : ASPECT_UNLOCKED;
         else if (!strcmp(key, "fullscreen")) g_settings.fullscreen = atoi(val) != 0;
         else if (!strcmp(key, "volume")) g_settings.volume = (float)atof(val);
         else if (!strcmp(key, "reverb")) g_settings.reverb = atoi(val) != 0;
@@ -118,6 +141,7 @@ void settings_save(void) {
     fprintf(f, "dpad_move = %d\n", g_settings.dpad_move);
     fprintf(f, "move_360 = %d\nblur_removal = %d\nhide_hero_icon = %d\n", g_settings.move_360, g_settings.blur_removal,
             g_settings.hide_hero_icon);
+    fprintf(f, "language = %s\n", settings_language()->code);
     static const char *const prompts[] = {"auto", "nintendo", "xbox", "playstation"};
     fprintf(f, "prompts = %s\n", prompts[g_settings.prompts & 3]);
     fprintf(f, "tracker = %d\n", g_settings.tracker);

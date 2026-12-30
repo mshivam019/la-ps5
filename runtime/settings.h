@@ -1,6 +1,7 @@
 // User settings (larecomp.ini next to the executable's working directory), edited from the in-game menu.
 #pragma once
 #include <stdbool.h>
+#include <stdint.h>
 
 enum { ASPECT_UNLOCKED = 0, ASPECT_ORIGINAL = 1 };
 enum { RES_MATCH = 0, /* 1..8 = 1x..8x */ RES_DYNAMIC = 9, RES_Q75 = 10, RES_Q25 = 11, RES_Q50 = 12 };
@@ -14,6 +15,16 @@ enum { UPSCALE_BILINEAR = 0, UPSCALE_METALFX = 1 /* macOS */, UPSCALE_FSR1 = 2 /
 enum { AA_OFF = 0, AA_SMAA = 1 };
 enum { PROMPTS_AUTO = 0, PROMPTS_NINTENDO = 1, PROMPTS_XBOX = 2, PROMPTS_PLAYSTATION = 3 };
 enum { CHAOS_LETTERS_OFF = 0, CHAOS_LETTERS_EXPLORED = 1, CHAOS_LETTERS_MAP = 2 /* explored, all with the Map */ };
+
+// The languages the game has text for. It picks one from the console language it reads at boot (runtime/services/am.c
+// GetDesiredLanguage, runtime/services/hid_set.c GetLanguageCode). Index 0 is the default.
+enum { N_LANGUAGES = 11 };
+typedef struct {
+    const char *code;  // what the game is told and larecomp.ini holds: "en-US", "es", ...
+    const char *name;  // for the menu
+    uint32_t region;   // nn::settings::RegionCode of a console sold with this language
+} GameLanguage;
+extern const GameLanguage g_languages[N_LANGUAGES];
 
 typedef struct {
     int aspect;          // ASPECT_*: unlocked = fill the window (wider/taller views), original = 16:9 with bars
@@ -29,6 +40,7 @@ typedef struct {
     bool move_360;       // analog movement in any direction (the game snaps the stick to 8): runtime/hle/qol.c
     bool blur_removal;   // no tilt-shift blur at the top / bottom of the screen
     bool hide_hero_icon; // no Hero Mode icon on the HUD
+    int language;        // index into g_languages: the game's text language
     int prompts;         // PROMPTS_*: button glyphs (auto = follow the controller SDL reports): runtime/nvn/texpatch.c
     bool inv_keys;       // randomizer: show every dungeon's keys on the pause menu's Items page
     bool tracker;        // randomizer: check tracker on the pause menu's Map page
@@ -59,3 +71,4 @@ extern Settings g_settings;
 
 void settings_load(void);
 void settings_save(void);
+const GameLanguage *settings_language(void);  // the chosen language, for every service that reports it

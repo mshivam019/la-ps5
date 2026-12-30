@@ -9,7 +9,7 @@ space at your chosen installation location. Keep your existing jailbreak/loader.
 The game needs a folder named `extracted/`, made from your own game on a computer.
 There are two separate downloads, and **the first one creates the files the second one asks for**:
 
-1. **Convert your game** with [Links-Awakening-PS5-v0.1.1-setup-linux.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.1/Links-Awakening-PS5-v0.1.1-setup-linux.zip).
+1. **Convert your game** with [Links-Awakening-PS5-v0.1.2-setup-linux.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.2/Links-Awakening-PS5-v0.1.2-setup-linux.zip).
    This is the only thing that creates `game.la`. An NSP extractor alone is not enough.
 2. **Optional: PS5-Install-Helper** only checks and arranges the finished `extracted/`
    folder. It cannot read an NSP. You can skip it and copy the folder yourself.
@@ -31,7 +31,7 @@ In the Linux or Ubuntu terminal:
 sudo apt update
 sudo apt install python3 python3-venv clang lld llvm unzip
 mkdir -p ~/la && cd ~/la
-unzip /path/to/Links-Awakening-PS5-v0.1.1-setup-linux.zip
+unzip /path/to/Links-Awakening-PS5-v0.1.2-setup-linux.zip
 cd "$(dirname "$(find . -name setup.sh | head -n 1)")"
 sh setup.sh --nsp /path/to/base-game.nsp --keys /path/to/prod.keys --output ~/la/ready/PPSA99670
 ```
@@ -69,7 +69,7 @@ not every loader can run titles directly from every USB format or path.
 
 ## Already installed from ProsperoStore?
 
-**Easier optional setup:** download [PS5-Install-Helper-v1.2.0.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.1/PS5-Install-Helper-v1.2.0.zip), then:
+**Easier optional setup:** download [PS5-Install-Helper-v1.2.0.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.2/PS5-Install-Helper-v1.2.0.zip), then:
 
 1. Open **Store-Setup-Windows.cmd** on Windows, or run `sh store-setup.sh` on Linux/macOS.
 2. Choose the `extracted/` folder **created in step 1** (not your NSP), then an output location on your computer or USB drive.
@@ -114,7 +114,7 @@ prepared USB folder does not install itself just by plugging the drive in.
 
 ## Optional common file helper
 
-[Download PS5-Install-Helper-v1.2.0.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.1/PS5-Install-Helper-v1.2.0.zip).
+[Download PS5-Install-Helper-v1.2.0.zip](https://github.com/mshivam019/la-ps5/releases/download/v0.1.2/PS5-Install-Helper-v1.2.0.zip).
 It runs on a computer with **Python 3.9+**, uses only the standard library, and
 needs no PS5 SDK, PS5 Upload or extra Python packages. The game-specific converter
 requirements above still apply. Manual copying does not require this helper.
@@ -200,6 +200,31 @@ FTP completion is checked against server-reported file sizes, not a full readbac
 hash. If a server exposes a decoded executable size and cannot provide its stored
 size, app transfer stops with the original intact. Use local/USB copying or
 another compatible FTP server. Game-data-only transfer avoids uploading the app.
+
+## Change the game language
+
+Needs app version 0.1.2 or newer. The default is English.
+
+1. On the start screen, open the settings menu and choose **Gameplay**.
+2. Set **Game language**, then start the game. If it was already running, close it
+   and start it again.
+
+The app's own menus stay in English. You can also set it by hand: with the game
+closed, add or change the line `language = es` in `PPSA99670/user/larecomp.ini`,
+using one of these values:
+
+| Value | Language | Value | Language |
+| --- | --- | --- | --- |
+| `en-US` | English | `nl` | Dutch |
+| `ja` | Japanese | `ru` | Russian |
+| `fr` | French | `ko` | Korean |
+| `de` | German | `zh-Hans` | Chinese (Simplified) |
+| `it` | Italian | `zh-Hant` | Chinese (Traditional) |
+| `es` | Spanish | | |
+
+Any other value means English. In Japanese, Korean and Chinese, a few labels may
+show empty boxes, because the app's replacement for the Switch system font does not
+have those characters.
 
 ## Updates and recovering game files
 

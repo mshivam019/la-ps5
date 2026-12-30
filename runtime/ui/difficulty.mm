@@ -51,6 +51,11 @@ extern "C" void difficulty_frame(void) {}
 extern "C" void difficulty_draw(float scale) {
     opt_begin("##gameplay", scale);
     opt_section("General");
+    const char *languages[N_LANGUAGES];
+    for (int i = 0; i < N_LANGUAGES; i++) languages[i] = g_languages[i].name;
+    if (opt_choice("Game language", &g_settings.language, languages, N_LANGUAGES, 0,
+                   "The language of the game's text. Changes the next time the game starts. These menus stay in English."))
+        settings_save();
     if (rt_hookshot_seed_forced()) {  // (the seed's logic counts on it: always on, the toggle greyed out)
         bool on = true;
         opt_disable_next();
